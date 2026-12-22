@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Hafsa Farheen Grand Hotel</title>
+
+    <meta name="description"
+        content="Discover the story, vision and hospitality of Hafsa Farheen Grand Hotel.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* FOUNDER SECTION */
+
+        .founder-section {
+            padding: 90px 0;
+            background: #f8f5ef;
+        }
+
+        .founder-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .founder-image-box {
+            position: relative;
+            max-width: 430px;
+            margin: auto;
+        }
+
+        .founder-image-box img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 5px;
+            border: 7px solid #fff;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.13);
+        }
+
+        .founder-placeholder {
+            width: 100%;
+            height: 520px;
+            background: #e9e1d4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #7c6748;
+            border: 7px solid white;
+        }
+
+        .founder-placeholder i {
+            font-size: 75px;
+            margin-bottom: 20px;
+        }
+
+        .founder-placeholder p {
+            font-size: 16px;
+        }
+
+        .founder-upload {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .founder-upload label {
+            display: inline-block;
+            background: #101d2c;
+            color: #fff;
+            padding: 13px 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .founder-upload label:hover {
+            background: #c49a55;
+        }
+
+        .founder-upload input {
+            display: none;
+        }
+
+        .founder-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #101d2c;
+            margin: 15px 0;
+        }
+
+        .founder-content h4 {
+            color: #a77d3e;
+            font-size: 15px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .founder-content p {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .founder-signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: #a77d3e;
+            margin-top: 25px;
+        }
+
+        .about-story-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .about-values {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .value-card {
+            padding: 30px;
+            background: #fff;
+            border: 1px solid #e8dfd1;
+        }
+
+        .value-card i {
+            color: #c49a55;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .value-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .about-statistics {
+            background: #101d2c;
+            padding: 65px 0;
+        }
+
+        .statistics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            color: #c49a55;
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+        }
+
+        .stat-item p {
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        @media(max-width: 768px) {
+
+            .founder-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .founder-content h2 {
+                font-size: 32px;
+            }
+
+            .founder-image-box img,
+            .founder-placeholder {
+                height: 420px;
+            }
+
+            .statistics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-values {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+
+                <span class="logo-icon">
+                    <i class="fas fa-hotel"></i>
+                </span>
+
+                <span class="logo-text">
+                    HAFSA FARHEEN
+                    <small>GRAND HOTEL</small>
+                </span>
+
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="offers.html">Offers</a>
+                <a href="contact.html">Contact</a>
+
+                <a href="booking.html" class="nav-btn">Book Now</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE BANNER -->
+
+    <section class="page-banner">
+
+        <div class="page-banner-content">
+
+            <span class="section-subtitle">GET TO KNOW US</span>
+
+            <h1>About Our Hotel</h1>
+
+            <div class="breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <i class="fas fa-angle-right"></i>
+
+                <span>About Us</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR STORY -->
+
+    <section class="section">
+
+        <div class="container welcome-grid">
+
+            <div class="about-story-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
+                    alt="Elegant hotel interior">
+
+            </div>
+
+            <div class="welcome-content">
+
+                <span class="section-subtitle">OUR STORY</span>
+
+                <h2>
+                    A Destination Where Luxury Meets Comfort
+                </h2>
+
+                <p>
+                    Hafsa Farheen Grand Hotel represents a vision of
+                    elegant hospitality, exceptional comfort and
+                    memorable experiences.
+                </p>
+
+                <p>
+                    Our concept brings together beautiful surroundings,
+                    thoughtfully designed accommodation and warm
+                    guest experiences.
+                </p>
+
+                <p>
+                    Every detail reflects our commitment to creating
+                    a welcoming atmosphere where guests can relax,
+                    enjoy and feel special.
+                </p>
+
+                <a href="rooms.html" class="primary-btn">
+                    Explore Our Rooms
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOUNDER SECTION -->
+
+    <section class="founder-section">
+
+        <div class="container founder-grid">
+
+            <!-- YOUR PHOTO -->
+
+      <div class="founder-image-box">
+
+    <img
+        id="founderPreview"
+        src="images/founder.jpg"
+        alt="Hafsa Farheen - Founder"
+        class="founder-photo">
+
+</div>
+
+            <!-- FOUNDER DETAILS -->
+
+            <div class="founder-content">
+
+                <span class="section-subtitle">
+                    MEET OUR FOUNDER
+                </span>
+
+                <h2>Hafsa Farheen</h2>
+
+                <h4>FOUNDER & MANAGING DIRECTOR</h4>
+
+                <p>
+                    Welcome to Hafsa Farheen Grand Hotel.
+
+                    Hospitality is about creating meaningful
+                    experiences, making people feel welcome and
+                    providing comfort in every moment.
+                </p>
+
+                <p>
+                    My vision is to create a hotel experience that
+                    combines timeless elegance, thoughtful service
+                    and exceptional attention to detail.
+                </p>
+
+                <p>
+                    Every guest deserves a warm welcome and a
+                    memorable stay. This vision is at the heart
+                    of our hotel.
+                </p>
+
+                <div class="founder-signature">
+                    Hafsa Farheen
+                </div>
+
+                <p>Founder & Managing Director</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VISION AND MISSION -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="section-subtitle">
+                    WHAT DEFINES US
+                </span>
+
+                <h2>Our Vision & Mission</h2>
+
+                <p>
+                    Our values guide every part of the hospitality
+                    experience we aim to create.
+                </p>
+
+            </div>
+
+
+            <div class="about-values">
+
+                <div class="value-card">
+
+                    <i class="fas fa-eye"></i>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        To create an elegant hospitality destination
+                        known for comfort, quality and memorable
+                        guest experiences.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card">
+
+                    <i class="fas fa-bullseye"></i>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        To deliver thoughtful hospitality through
+                        welcoming service, comfortable spaces and
+                        attention to every detail.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card">
+
+                    <i class="fas fa-gem"></i>
+
+                    <h3>Our Values</h3>
+
+                    <p>
+                        Excellence, elegance, trust, care and
+                        dedication are the values behind our
+                        hospitality philosophy.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card">
+
+                    <i class="fas fa-handshake"></i>
+
+                    <h3>Our Promise</h3>
+
+                    <p>
+                        To make every guest feel welcomed and
+                        valued through a comfortable and
+                        memorable experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="about-statistics">
+
+        <div class="container statistics-grid">
+
+            <div class="stat-item">
+
+                <h2>Luxury</h2>
+
+                <p>Elegant Accommodation</p>
+
+            </div>
+
+            <div class="stat-item">
+
+                <h2>Comfort</h2>
+
+                <p>Thoughtful Guest Experience</p>
+
+            </div>
+
+            <div class="stat-item">
+
+                <h2>Care</h2>
+
+                <p>Personalized Hospitality</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta-section">
+
+        <div class="container cta-content">
+
+            <span>DISCOVER THE DIFFERENCE</span>
+
+            <h2>Experience Our Hospitality</h2>
+
+            <p>
+                We look forward to welcoming you to
+                Hafsa Farheen Grand Hotel.
+            </p>
+
+            <a href="booking.html" class="primary-btn">
+                Book Your Stay
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+
+                <a href="index.html" class="logo">
+
+                    <span class="logo-icon">
+                        <i class="fas fa-hotel"></i>
+                    </span>
+
+                    <span class="logo-text">
+                        HAFSA FARHEEN
+                        <small>GRAND HOTEL</small>
+                    </span>
+
+                </a>
+
+                <p>
+                    Experience timeless elegance, exceptional
+                    hospitality and unforgettable comfort.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Guest Services</h3>
+
+                <a href="booking.html">Book a Room</a>
+                <a href="my-bookings.html">My Bookings</a>
+                <a href="offers.html">Special Offers</a>
+                <a href="contact.html">Contact Us</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Contact Information</h3>
+
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Your Hotel Address
+                </p>
+
+                <p>
+                    <i class="fas fa-phone"></i>
+                    +91 7386865475
+                </p>
+
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    info@hafsafarheenhotel.com
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <p>
+                    © <span id="currentYear">2026</span>
+                    Hafsa Farheen Grand Hotel. All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- FOUNDER PHOTO PREVIEW SCRIPT -->
+
+    <script>
+
+        const founderPhotoInput =
+            document.getElementById("founderPhotoInput");
+
+        const founderPreview =
+            document.getElementById("founderPreview");
+
+        const founderPlaceholder =
+            document.getElementById("founderPlaceholder");
+
+
+        founderPhotoInput.addEventListener("change", function (event) {
+
+            const file = event.target.files[0];
+
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+
+                alert("Please select a valid image.");
+
+                founderPhotoInput.value = "";
+
+                return;
+
+            }
+
+            const imageURL = URL.createObjectURL(file);
+
+            founderPreview.src = imageURL;
+
+            founderPreview.style.display = "block";
+
+            founderPlaceholder.style.display = "none";
+
+        });
+
+    </script>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Hafsa Farheen Grand Hotel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .gallery-banner {
+            min-height: 350px;
+            background:
+                linear-gradient(rgba(11, 20, 32, .68), rgba(11, 20, 32, .75)),
+                url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .gallery-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 55px);
+            color: #dfc18a;
+            margin-bottom: 15px;
+        }
+
+        .gallery-banner p {
+            color: white;
+            font-size: 16px;
+        }
+
+        .gallery-intro {
+            padding: 75px 20px 35px;
+            background: #f8f5ef;
+            text-align: center;
+        }
+
+        .gallery-intro h2 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .gallery-intro p {
+            max-width: 720px;
+            margin: auto;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .hotel-gallery {
+            padding: 35px 0 85px;
+            background: #f8f5ef;
+        }
+
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-filter {
+            border: 1px solid #c49a55;
+            background: transparent;
+            color: #101d2c;
+            padding: 11px 22px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: .3s;
+        }
+
+        .gallery-filter:hover,
+        .gallery-filter.active {
+            background: #101d2c;
+            color: #dfc18a;
+            border-color: #101d2c;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 290px;
+            overflow: hidden;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #101d2c;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(11, 20, 32, .85));
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: .3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            color: #dfc18a;
+            font-size: 22px;
+        }
+
+        .gallery-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, .92);
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+
+        .gallery-lightbox.show {
+            display: flex;
+        }
+
+        .gallery-lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            border: 3px solid #c49a55;
+            border-radius: 5px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 38px;
+            cursor: pointer;
+        }
+
+        .gallery-cta {
+            padding: 80px 20px;
+            text-align: center;
+            background: #101d2c;
+        }
+
+        .gallery-cta h2 {
+            color: #dfc18a;
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .gallery-cta p {
+            color: #ddd;
+            margin-bottom: 25px;
+        }
+
+        .gallery-cta a {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #c49a55;
+            color: #101d2c;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        @media(max-width: 850px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 260px;
+            }
+
+            .gallery-intro h2,
+            .gallery-cta h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">H</span>
+
+                <span class="logo-text">
+                    HAFSA FARHEEN
+                    <small>GRAND HOTEL</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="offers.html">Offers</a>
+                <a href="contact.html">Contact</a>
+                <a href="booking.html" class="nav-btn">Book Now</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- GALLERY BANNER -->
+
+    <section class="gallery-banner">
+
+        <div>
+            <h1>Our Gallery</h1>
+            <p>A Glimpse Into Elegance, Comfort & Luxury</p>
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="gallery-intro">
+
+        <div class="container">
+
+            <h2>Discover Our Beautiful Spaces</h2>
+
+            <p>
+                Explore the elegance of Hafsa Farheen Grand Hotel through
+                our collection of beautiful interiors, luxurious rooms,
+                dining spaces and relaxing facilities.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PHOTO GALLERY -->
+
+    <section class="hotel-gallery">
+
+        <div class="container">
+
+            <!-- FILTER BUTTONS -->
+
+            <div class="gallery-filters">
+
+                <button class="gallery-filter active" data-filter="all">
+                    All Photos
+                </button>
+
+                <button class="gallery-filter" data-filter="rooms">
+                    Rooms
+                </button>
+
+                <button class="gallery-filter" data-filter="interiors">
+                    Interiors
+                </button>
+
+                <button class="gallery-filter" data-filter="dining">
+                    Dining
+                </button>
+
+                <button class="gallery-filter" data-filter="pool">
+                    Swimming Pool
+                </button>
+
+                <button class="gallery-filter" data-filter="facilities">
+                    Facilities
+                </button>
+
+            </div>
+
+
+            <!-- GALLERY IMAGES -->
+
+            <div class="gallery-grid">
+
+
+                <!-- ROOM 1 -->
+
+                <div class="gallery-item" data-category="rooms">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85"
+                        alt="Luxury Deluxe Room">
+
+                    <div class="gallery-overlay">
+                        <h3>Deluxe Room</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- ROOM 2 -->
+
+                <div class="gallery-item" data-category="rooms">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85"
+                        alt="Premium Hotel Room">
+
+                    <div class="gallery-overlay">
+                        <h3>Premium Room</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- ROOM 3 -->
+
+                <div class="gallery-item" data-category="rooms">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+                        alt="Luxury Suite">
+
+                    <div class="gallery-overlay">
+                        <h3>Luxury Suite</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- INTERIOR 1 -->
+
+                <div class="gallery-item" data-category="interiors">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                        alt="Luxury Hotel Interior">
+
+                    <div class="gallery-overlay">
+                        <h3>Elegant Interiors</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- INTERIOR 2 -->
+
+                <div class="gallery-item" data-category="interiors">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1000&q=85"
+                        alt="Hotel Living Space">
+
+                    <div class="gallery-overlay">
+                        <h3>Grand Living Space</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- INTERIOR 3 -->
+
+                <div class="gallery-item" data-category="interiors">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85"
+                        alt="Beautiful Interior Design">
+
+                    <div class="gallery-overlay">
+                        <h3>Classic Interior</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- DINING 1 -->
+
+                <div class="gallery-item" data-category="dining">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85"
+                        alt="Fine Dining">
+
+                    <div class="gallery-overlay">
+                        <h3>Fine Dining</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- DINING 2 -->
+
+                <div class="gallery-item" data-category="dining">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
+                        alt="Restaurant Interior">
+
+                    <div class="gallery-overlay">
+                        <h3>Restaurant</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- POOL 1 -->
+
+                <div class="gallery-item" data-category="pool">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=85"
+                        alt="Luxury Swimming Pool">
+
+                    <div class="gallery-overlay">
+                        <h3>Swimming Pool</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- POOL 2 -->
+
+                <div class="gallery-item" data-category="pool">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=1000&q=85"
+                        alt="Outdoor Pool">
+
+                    <div class="gallery-overlay">
+                        <h3>Outdoor Pool</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- FACILITY 1 -->
+
+                <div class="gallery-item" data-category="facilities">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85"
+                        alt="Modern Fitness Centre">
+
+                    <div class="gallery-overlay">
+                        <h3>Fitness Centre</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- FACILITY 2 -->
+
+                <div class="gallery-item" data-category="facilities">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85"
+                        alt="Spa and Wellness">
+
+                    <div class="gallery-overlay">
+                        <h3>Spa & Wellness</h3>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LIGHTBOX -->
+
+    <div class="gallery-lightbox" id="galleryLightbox">
+
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+
+        <img src="" alt="Gallery Preview" id="lightboxImage">
+
+    </div>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="gallery-cta">
+
+        <div class="container">
+
+            <h2>Experience It Yourself</h2>
+
+            <p>
+                Your luxurious stay is just one reservation away.
+            </p>
+
+            <a href="booking.html">Reserve Your Stay</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+
+                <h3>Hafsa Farheen Grand Hotel</h3>
+
+                <p>
+                    Experience exceptional hospitality,
+                    elegant comfort and unforgettable moments.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="rooms.html">Our Rooms</a>
+                <a href="booking.html">Book Now</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Contact Us</h3>
+
+                <p>
+                    Phone:
+                    <a href="tel:+917386865475">+91 7386865475</a>
+                </p>
+
+                <p>Email: info@hafsafarheenhotel.com</p>
+
+                <p>Location: India</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span>
+                Hafsa Farheen Grand Hotel. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+    <script>
+        // GALLERY FILTER
+
+        const filterButtons = document.querySelectorAll(".gallery-filter");
+        const galleryItems = document.querySelectorAll(".gallery-item");
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                filterButtons.forEach(btn => btn.classList.remove("active"));
+
+                button.classList.add("active");
+
+                const filter = button.dataset.filter;
+
+                galleryItems.forEach(item => {
+
+                    const category = item.dataset.category;
+
+                    if (filter === "all" || category === filter) {
+                        item.style.display = "block";
+                    } else {
+                        item.style.display = "none";
+                    }
+
+                });
+
+            });
+
+        });
+
+
+        // IMAGE LIGHTBOX
+
+        const lightbox = document.getElementById("galleryLightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const closeButton = document.getElementById("lightboxClose");
+
+        galleryItems.forEach(item => {
+
+            item.addEventListener("click", () => {
+
+                const image = item.querySelector("img");
+
+                lightboxImage.src = image.src;
+
+                lightbox.classList.add("show");
+
+            });
+
+        });
+
+
+        closeButton.addEventListener("click", () => {
+
+            lightbox.classList.remove("show");
+
+        });
+
+
+        lightbox.addEventListener("click", event => {
+
+            if (event.target === lightbox) {
+                lightbox.classList.remove("show");
+            }
+
+        });
+
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                lightbox.classList.remove("show");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

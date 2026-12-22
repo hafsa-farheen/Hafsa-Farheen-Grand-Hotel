@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Special Offers | Hafsa Farheen Grand Hotel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .offers-banner {
+            min-height: 360px;
+            background:
+                linear-gradient(rgba(11,20,32,.68), rgba(11,20,32,.78)),
+                url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .offers-banner h1 {
+            font-family: 'Playfair Display', serif;
+            color: #dfc18a;
+            font-size: clamp(38px, 5vw, 58px);
+            margin-bottom: 15px;
+        }
+
+        .offers-banner p {
+            color: white;
+            font-size: 16px;
+        }
+
+        .offers-intro {
+            background: #f8f5ef;
+            padding: 75px 20px 35px;
+            text-align: center;
+        }
+
+        .offers-intro h2 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .offers-intro p {
+            max-width: 750px;
+            margin: auto;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .offers-section {
+            padding: 45px 0 85px;
+            background: #f8f5ef;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,.06);
+            transition: .3s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.12);
+        }
+
+        .offer-image {
+            height: 230px;
+            position: relative;
+        }
+
+        .offer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: #c49a55;
+            color: #101d2c;
+            padding: 9px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 3px;
+        }
+
+        .offer-content {
+            padding: 25px;
+        }
+
+        .offer-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .offer-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .offer-features {
+            list-style: none;
+            margin-bottom: 22px;
+        }
+
+        .offer-features li {
+            color: #555;
+            font-size: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .offer-features li::before {
+            content: "✦";
+            color: #b18a48;
+            margin-right: 10px;
+        }
+
+        .offer-price {
+            margin-bottom: 20px;
+        }
+
+        .offer-price strong {
+            color: #101d2c;
+            font-size: 25px;
+        }
+
+        .offer-price span {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .offer-button {
+            display: block;
+            text-align: center;
+            background: #101d2c;
+            color: #dfc18a;
+            padding: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: .3s;
+        }
+
+        .offer-button:hover {
+            background: #c49a55;
+            color: #101d2c;
+        }
+
+        /* EXCLUSIVE OFFER */
+
+        .exclusive-offer {
+            padding: 85px 20px;
+            background: #101d2c;
+        }
+
+        .exclusive-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .exclusive-grid img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 7px;
+        }
+
+        .exclusive-content span {
+            color: #c49a55;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .exclusive-content h2 {
+            font-family: 'Playfair Display', serif;
+            color: #dfc18a;
+            font-size: 39px;
+            margin: 18px 0;
+        }
+
+        .exclusive-content p {
+            color: #ddd;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .exclusive-content a {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #c49a55;
+            color: #101d2c;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        /* OFFER CONDITIONS */
+
+        .offer-conditions {
+            padding: 75px 20px;
+            background: #f8f5ef;
+        }
+
+        .conditions-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .conditions-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 36px;
+        }
+
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .condition-box {
+            background: white;
+            padding: 28px;
+            border-radius: 6px;
+            border-bottom: 3px solid #c49a55;
+        }
+
+        .condition-box h3 {
+            color: #101d2c;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .condition-box p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* CTA */
+
+        .offers-cta {
+            padding: 85px 20px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(11,20,32,.75), rgba(11,20,32,.8)),
+                url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .offers-cta h2 {
+            color: #dfc18a;
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .offers-cta p {
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .offers-cta a {
+            display: inline-block;
+            background: #c49a55;
+            color: #101d2c;
+            padding: 14px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        @media(max-width: 900px) {
+
+            .offers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .exclusive-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .conditions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 550px) {
+
+            .offers-grid,
+            .conditions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exclusive-grid img {
+                height: 280px;
+            }
+
+            .exclusive-content h2 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+
+                <span class="logo-icon">H</span>
+
+                <span class="logo-text">
+                    HAFSA FARHEEN
+                    <small>GRAND HOTEL</small>
+                </span>
+
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <nav class="nav-menu" id="navMenu">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="offers.html">Offers</a>
+                <a href="contact.html">Contact</a>
+                <a href="booking.html" class="nav-btn">Book Now</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- BANNER -->
+
+    <section class="offers-banner">
+
+        <div>
+
+            <h1>Exclusive Hotel Offers</h1>
+
+            <p>
+                Discover Special Packages & Memorable Experiences
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="offers-intro">
+
+        <div class="container">
+
+            <h2>Special Offers & Packages</h2>
+
+            <p>
+                Make your stay more memorable with our specially
+                designed hotel packages. Discover relaxing getaways,
+                romantic experiences and comfortable family stays
+                at Hafsa Farheen Grand Hotel.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- OFFERS -->
+
+    <section class="offers-section">
+
+        <div class="container">
+
+            <div class="offers-grid">
+
+
+                <!-- OFFER 1 -->
+
+                <div class="offer-card">
+
+                    <div class="offer-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85"
+                            alt="Luxury Stay Package">
+
+                        <span class="offer-badge">SPECIAL PACKAGE</span>
+
+                    </div>
+
+                    <div class="offer-content">
+
+                        <h3>Luxury Stay Package</h3>
+
+                        <p>
+                            Enjoy a comfortable and elegant hotel
+                            experience with our luxury accommodation
+                            package.
+                        </p>
+
+                        <ul class="offer-features">
+                            <li>Deluxe Room Accommodation</li>
+                            <li>Welcome Drink</li>
+                            <li>Complimentary Wi-Fi</li>
+                            <li>Daily Housekeeping</li>
+                        </ul>
+
+                        <div class="offer-price">
+                            <strong>₹3,500</strong>
+                            <span>/ Night</span>
+                        </div>
+
+                        <a href="booking.html?room=deluxe" class="offer-button">
+                            Book This Package
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OFFER 2 -->
+
+                <div class="offer-card">
+
+                    <div class="offer-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85"
+                            alt="Romantic Getaway">
+
+                        <span class="offer-badge">ROMANTIC PACKAGE</span>
+
+                    </div>
+
+                    <div class="offer-content">
+
+                        <h3>Romantic Getaway</h3>
+
+                        <p>
+                            A thoughtfully designed stay package
+                            for couples looking for a peaceful
+                            and memorable experience.
+                        </p>
+
+                        <ul class="offer-features">
+                            <li>Premium Room Stay</li>
+                            <li>Elegant Room Decoration</li>
+                            <li>Special Dining Experience</li>
+                            <li>Welcome Drinks</li>
+                        </ul>
+
+                        <div class="offer-price">
+                            <strong>₹5,000</strong>
+                            <span>/ Night</span>
+                        </div>
+
+                        <a href="booking.html?room=premium" class="offer-button">
+                            Book This Package
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OFFER 3 -->
+
+                <div class="offer-card">
+
+                    <div class="offer-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+                            alt="Presidential Luxury">
+
+                        <span class="offer-badge">PREMIUM</span>
+
+                    </div>
+
+                    <div class="offer-content">
+
+                        <h3>Presidential Experience</h3>
+
+                        <p>
+                            Discover a premium hospitality experience
+                            with elegant accommodation and exclusive
+                            comfort.
+                        </p>
+
+                        <ul class="offer-features">
+                            <li>Presidential Suite</li>
+                            <li>Premium Room Amenities</li>
+                            <li>Personalized Assistance</li>
+                            <li>Luxury Interior Experience</li>
+                        </ul>
+
+                        <div class="offer-price">
+                            <strong>₹12,000</strong>
+                            <span>/ Night</span>
+                        </div>
+
+                        <a href="booking.html?room=presidential" class="offer-button">
+                            Book This Package
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OFFER 4 -->
+
+                <div class="offer-card">
+
+                    <div class="offer-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=85"
+                            alt="Family Vacation">
+
+                        <span class="offer-badge">FAMILY SPECIAL</span>
+
+                    </div>
+
+                    <div class="offer-content">
+
+                        <h3>Family Vacation</h3>
+
+                        <p>
+                            Create beautiful memories with your family
+                            in a spacious and comfortable room.
+                        </p>
+
+                        <ul class="offer-features">
+                            <li>Spacious Family Room</li>
+                            <li>Comfortable Bedding</li>
+                            <li>Wi-Fi Access</li>
+                            <li>Room Service</li>
+                        </ul>
+
+                        <div class="offer-price">
+                            <strong>₹6,500</strong>
+                            <span>/ Night</span>
+                        </div>
+
+                        <a href="booking.html?room=family" class="offer-button">
+                            Book This Package
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OFFER 5 -->
+
+                <div class="offer-card">
+
+                    <div class="offer-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85"
+                            alt="Weekend Escape">
+
+                        <span class="offer-badge">WEEKEND SPECIAL</span>
+
+                    </div>
+
+                    <div class="offer-content">
+
+                        <h3>Weekend Escape</h3>
+
+                        <p>
+                            Take a break from your busy schedule
+                            and enjoy a relaxing weekend in
+                            a beautiful hotel environment.
+                        </p>
+
+                        <ul class="offer-features">
+                            <li>Premium Accommodation</li>
+                            <li>Welcome Refreshments</li>
+                            <li>Relaxing Environment</li>
+                            <li>Guest Assistance</li>
+                        </ul>
+
+                        <div class="offer-price">
+                            <strong>₹5,000</strong>
+                            <span>/ Night</span>
+                        </div>
+
+                        <a href="booking.html?room=premium" class="offer-button">
+                            Book This Package
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OFFER 6 -->
+
+                <div class="offer-card">
+
+                    <div class="offer-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=85"
+                            alt="Executive Stay">
+
+                        <span class="offer-badge">BUSINESS STAY</span>
+
+                    </div>
+
+                    <div class="offer-content">
+
+                        <h3>Executive Business Stay</h3>
+
+                        <p>
+                            A comfortable accommodation choice
+                            for business travellers who value
+                            convenience and relaxation.
+                        </p>
+
+                        <ul class="offer-features">
+                            <li>Executive Room</li>
+                            <li>High-Speed Wi-Fi</li>
+                            <li>Work-Friendly Space</li>
+                            <li>Room Assistance</li>
+                        </ul>
+
+                        <div class="offer-price">
+                            <strong>₹5,500</strong>
+                            <span>/ Night</span>
+                        </div>
+
+                        <a href="booking.html?room=executive" class="offer-button">
+                            Book This Package
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXCLUSIVE OFFER -->
+
+    <section class="exclusive-offer">
+
+        <div class="container exclusive-grid">
+
+            <img
+                src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85"
+                alt="Grand Hotel Experience">
+
+            <div class="exclusive-content">
+
+                <span>THE GRAND EXPERIENCE</span>
+
+                <h2>Every Stay Deserves Something Special</h2>
+
+                <p>
+                    From elegant rooms to thoughtful hospitality,
+                    every experience at Hafsa Farheen Grand Hotel
+                    is designed to make your visit memorable.
+                    Explore our room packages and choose the
+                    perfect stay for your next visit.
+                </p>
+
+                <a href="rooms.html">Explore Our Rooms</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TERMS AND CONDITIONS -->
+
+    <section class="offer-conditions">
+
+        <div class="container">
+
+            <div class="conditions-heading">
+
+                <h2>Offer Information</h2>
+
+            </div>
+
+
+            <div class="conditions-grid">
+
+                <div class="condition-box">
+
+                    <h3>Booking Policy</h3>
+
+                    <p>
+                        Reservations are subject to room availability.
+                        Guests should provide accurate information
+                        while making a booking.
+                    </p>
+
+                </div>
+
+
+                <div class="condition-box">
+
+                    <h3>Cancellation Policy</h3>
+
+                    <p>
+                        Cancellation and modification conditions
+                        should be confirmed with the hotel before
+                        making a reservation.
+                    </p>
+
+                </div>
+
+
+                <div class="condition-box">
+
+                    <h3>Special Requests</h3>
+
+                    <p>
+                        Additional guest requirements can be shared
+                        during the booking process and are subject
+                        to availability.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="offers-cta">
+
+        <div class="container">
+
+            <h2>Your Perfect Stay Awaits</h2>
+
+            <p>
+                Choose your favourite package and plan your next stay.
+            </p>
+
+            <a href="booking.html">Book Your Stay</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+
+                <h3>Hafsa Farheen Grand Hotel</h3>
+
+                <p>
+                    Experience exceptional hospitality,
+                    elegant comfort and unforgettable moments.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="rooms.html">Our Rooms</a>
+                <a href="booking.html">Book Now</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Contact Us</h3>
+
+                <p>
+                    Phone:
+                    <a href="tel:+917386865475">+91 7386865475</a>
+                </p>
+
+                <p>Email: info@hafsafarheenhotel.com</p>
+
+                <p>Location: India</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span>
+                Hafsa Farheen Grand Hotel. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

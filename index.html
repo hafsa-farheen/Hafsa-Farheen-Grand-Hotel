@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hafsa Farheen Grand Hotel | Luxury Stay</title>
+
+    <meta name="description"
+        content="Experience luxury, comfort and elegance at Hafsa Farheen Grand Hotel. Discover premium rooms and exceptional hospitality.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- =================================
+         NAVIGATION BAR
+    ================================== -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+
+                <span class="logo-icon">
+                    <i class="fas fa-hotel"></i>
+                </span>
+
+                <span class="logo-text">
+                    HAFSA FARHEEN
+                    <small>GRAND HOTEL</small>
+                </span>
+
+            </a>
+
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+
+            <nav class="nav-menu" id="navMenu">
+
+                <a href="index.html" class="active">Home</a>
+
+                <a href="about.html">About</a>
+
+                <a href="rooms.html">Rooms</a>
+
+                <a href="services.html">Services</a>
+
+                <a href="gallery.html">Gallery</a>
+
+                <a href="offers.html">Offers</a>
+
+                <a href="contact.html">Contact</a>
+
+                <a href="booking.html" class="nav-btn">
+                    Book Now
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         HERO SECTION
+    ================================== -->
+
+    <section class="hero">
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+
+            <span class="hero-subtitle">
+                WELCOME TO HAFSA FARHEEN GRAND HOTEL
+            </span>
+
+            <h1>
+                Experience Luxury.
+                <br>
+                Discover Elegance.
+            </h1>
+
+            <p>
+                Where timeless elegance meets exceptional hospitality.
+                Experience a memorable stay surrounded by comfort,
+                sophistication and luxury.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="rooms.html" class="primary-btn">
+                    Explore Our Rooms
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <a href="about.html" class="outline-btn">
+                    Discover Our Story
+                </a>
+
+            </div>
+
+            <div class="hero-rating">
+
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+
+                <span>Luxury Hospitality Experience</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         BOOKING SEARCH
+    ================================== -->
+
+    <section class="booking-search">
+
+        <div class="container">
+
+            <form action="booking.html" method="GET" class="booking-search-form">
+
+                <div class="search-field">
+
+                    <label>
+                        <i class="fas fa-calendar-check"></i>
+                        Check In
+                    </label>
+
+                    <input type="date" name="checkin" required>
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label>
+                        <i class="fas fa-calendar-minus"></i>
+                        Check Out
+                    </label>
+
+                    <input type="date" name="checkout" required>
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label>
+                        <i class="fas fa-user"></i>
+                        Guests
+                    </label>
+
+                    <select name="guests">
+
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="search-field">
+
+                    <label>
+                        <i class="fas fa-bed"></i>
+                        Rooms
+                    </label>
+
+                    <select name="rooms">
+
+                        <option value="1">1 Room</option>
+                        <option value="2">2 Rooms</option>
+                        <option value="3">3 Rooms</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="search-btn">
+
+                    <i class="fas fa-search"></i>
+                    Find Rooms
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         WELCOME SECTION
+    ================================== -->
+
+    <section class="section welcome-section">
+
+        <div class="container welcome-grid">
+
+            <div class="welcome-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85"
+                    alt="Elegant luxury hotel bedroom">
+
+                <div class="image-label">
+                    <span>Luxury</span>
+                    <strong>Beyond Expectations</strong>
+                </div>
+
+            </div>
+
+
+            <div class="welcome-content">
+
+                <span class="section-subtitle">
+                    A WORLD OF COMFORT
+                </span>
+
+                <h2>
+                    Welcome to a Place
+                    of Timeless Elegance
+                </h2>
+
+                <p>
+                    At Hafsa Farheen Grand Hotel, we believe that
+                    every stay should be extraordinary.
+
+                    Our elegant surroundings, thoughtfully designed
+                    rooms and personalized hospitality create an
+                    experience that feels truly special.
+                </p>
+
+                <p>
+                    Whether you are travelling for business or leisure,
+                    discover a perfect blend of luxury, comfort and
+                    unforgettable moments.
+                </p>
+
+                <div class="welcome-features">
+
+                    <div>
+                        <i class="fas fa-concierge-bell"></i>
+                        <span>Premium Hospitality</span>
+                    </div>
+
+                    <div>
+                        <i class="fas fa-crown"></i>
+                        <span>Elegant Experience</span>
+                    </div>
+
+                    <div>
+                        <i class="fas fa-heart"></i>
+                        <span>Personalized Comfort</span>
+                    </div>
+
+                </div>
+
+                <a href="about.html" class="primary-btn">
+                    Discover More
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FEATURED ROOMS
+    ================================== -->
+
+    <section class="section rooms-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="section-subtitle">
+                    ACCOMMODATION
+                </span>
+
+                <h2>
+                    Discover Our Luxury Rooms
+                </h2>
+
+                <p>
+                    Beautifully designed spaces offering comfort,
+                    sophistication and a relaxing atmosphere.
+                </p>
+
+            </div>
+
+
+            <div class="rooms-grid">
+
+
+                <!-- DELUXE ROOM -->
+
+                <div class="room-card">
+
+                    <div class="room-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85"
+                            alt="Deluxe hotel room">
+
+                        <span class="room-badge">Popular</span>
+
+                    </div>
+
+                    <div class="room-content">
+
+                        <span class="room-category">CLASSIC COMFORT</span>
+
+                        <h3>Deluxe Room</h3>
+
+                        <p>
+                            A beautifully furnished room designed
+                            for a comfortable and peaceful stay.
+                        </p>
+
+                        <div class="room-info">
+
+                            <span>
+                                <i class="fas fa-user"></i>
+                                2 Guests
+                            </span>
+
+                            <span>
+                                <i class="fas fa-bed"></i>
+                                King Bed
+                            </span>
+
+                        </div>
+
+                        <div class="room-bottom">
+
+                            <div class="room-price">
+                                <strong>₹3,500</strong>
+                                <span>/ Night</span>
+                            </div>
+
+                            <a href="room-details.html" class="room-link">
+                                View Details
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PREMIUM ROOM -->
+
+                <div class="room-card">
+
+                    <div class="room-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85"
+                            alt="Premium luxury hotel room">
+
+                    </div>
+
+                    <div class="room-content">
+
+                        <span class="room-category">REFINED LUXURY</span>
+
+                        <h3>Premium Room</h3>
+
+                        <p>
+                            Experience spacious interiors and
+                            elegant furnishings with premium comfort.
+                        </p>
+
+                        <div class="room-info">
+
+                            <span>
+                                <i class="fas fa-user"></i>
+                                2 Guests
+                            </span>
+
+                            <span>
+                                <i class="fas fa-bed"></i>
+                                King Bed
+                            </span>
+
+                        </div>
+
+                        <div class="room-bottom">
+
+                            <div class="room-price">
+                                <strong>₹5,000</strong>
+                                <span>/ Night</span>
+                            </div>
+
+                            <a href="room-details.html" class="room-link">
+                                View Details
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LUXURY SUITE -->
+
+                <div class="room-card">
+
+                    <div class="room-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+                            alt="Luxury hotel suite">
+
+                        <span class="room-badge">Luxury</span>
+
+                    </div>
+
+                    <div class="room-content">
+
+                        <span class="room-category">EXCLUSIVE STAY</span>
+
+                        <h3>Luxury Suite</h3>
+
+                        <p>
+                            Enjoy an exclusive stay with spacious
+                            interiors and sophisticated details.
+                        </p>
+
+                        <div class="room-info">
+
+                            <span>
+                                <i class="fas fa-user"></i>
+                                3 Guests
+                            </span>
+
+                            <span>
+                                <i class="fas fa-bed"></i>
+                                King Bed
+                            </span>
+
+                        </div>
+
+                        <div class="room-bottom">
+
+                            <div class="room-price">
+                                <strong>₹8,000</strong>
+                                <span>/ Night</span>
+                            </div>
+
+                            <a href="room-details.html" class="room-link">
+                                View Details
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="center-btn">
+
+                <a href="rooms.html" class="primary-btn">
+                    View All Rooms
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         HOTEL FACILITIES
+    ================================== -->
+
+    <section class="section facilities-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="section-subtitle">
+                    OUR FACILITIES
+                </span>
+
+                <h2>
+                    Designed for Your Comfort
+                </h2>
+
+                <p>
+                    Discover thoughtful amenities and exceptional
+                    services throughout your stay.
+                </p>
+
+            </div>
+
+
+            <div class="facilities-grid">
+
+                <div class="facility-card">
+
+                    <i class="fas fa-utensils"></i>
+
+                    <h3>Fine Dining</h3>
+
+                    <p>
+                        Delight in an elegant dining experience
+                        with delicious cuisine.
+                    </p>
+
+                </div>
+
+
+                <div class="facility-card">
+
+                    <i class="fas fa-swimming-pool"></i>
+
+                    <h3>Swimming Pool</h3>
+
+                    <p>
+                        Relax and refresh in our beautiful
+                        swimming pool.
+                    </p>
+
+                </div>
+
+
+                <div class="facility-card">
+
+                    <i class="fas fa-spa"></i>
+
+                    <h3>Luxury Spa</h3>
+
+                    <p>
+                        Enjoy peaceful moments with our
+                        relaxing spa experience.
+                    </p>
+
+                </div>
+
+
+                <div class="facility-card">
+
+                    <i class="fas fa-dumbbell"></i>
+
+                    <h3>Fitness Centre</h3>
+
+                    <p>
+                        Maintain your fitness routine
+                        in our modern gym.
+                    </p>
+
+                </div>
+
+
+                <div class="facility-card">
+
+                    <i class="fas fa-wifi"></i>
+
+                    <h3>Free Wi-Fi</h3>
+
+                    <p>
+                        Stay connected with convenient
+                        high-speed internet access.
+                    </p>
+
+                </div>
+
+
+                <div class="facility-card">
+
+                    <i class="fas fa-concierge-bell"></i>
+
+                    <h3>Room Service</h3>
+
+                    <p>
+                        Experience attentive service
+                        whenever you need assistance.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         HOTEL EXPERIENCE
+    ================================== -->
+
+    <section class="experience-section">
+
+        <div class="experience-overlay"></div>
+
+        <div class="container experience-content">
+
+            <span class="section-subtitle">
+                THE ART OF HOSPITALITY
+            </span>
+
+            <h2>
+                Make Every Stay
+                a Beautiful Memory
+            </h2>
+
+            <p>
+                Experience exceptional hospitality,
+                elegant surroundings and moments worth remembering.
+            </p>
+
+            <a href="booking.html" class="primary-btn">
+                Reserve Your Stay
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         SPECIAL OFFERS
+    ================================== -->
+
+    <section class="section offers-section">
+
+        <div class="container offer-grid">
+
+            <div class="offer-content">
+
+                <span class="section-subtitle">
+                    EXCLUSIVE EXPERIENCES
+                </span>
+
+                <h2>
+                    Special Offers for
+                    Memorable Stays
+                </h2>
+
+                <p>
+                    Discover our thoughtfully created hotel packages
+                    and enjoy a memorable hospitality experience.
+                </p>
+
+                <ul>
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Elegant accommodation
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Premium hospitality
+                    </li>
+
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Special dining experiences
+                    </li>
+
+                </ul>
+
+                <a href="offers.html" class="primary-btn">
+                    Explore Offers
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="offer-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85"
+                    alt="Luxury hotel resort swimming pool">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         CALL TO ACTION
+    ================================== -->
+
+    <section class="cta-section">
+
+        <div class="container cta-content">
+
+            <span>YOUR LUXURY EXPERIENCE AWAITS</span>
+
+            <h2>
+                Your Perfect Stay Begins Here
+            </h2>
+
+            <p>
+                Discover comfort, elegance and exceptional hospitality
+                at Hafsa Farheen Grand Hotel.
+            </p>
+
+            <a href="booking.html" class="primary-btn">
+                Book Your Stay
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+
+            <div class="footer-about">
+
+                <a href="index.html" class="logo">
+
+                    <span class="logo-icon">
+                        <i class="fas fa-hotel"></i>
+                    </span>
+
+                    <span class="logo-text">
+                        HAFSA FARHEEN
+                        <small>GRAND HOTEL</small>
+                    </span>
+
+                </a>
+
+                <p>
+                    Experience timeless elegance, exceptional
+                    hospitality and unforgettable comfort.
+                </p>
+
+                <div class="social-links">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        <i class="fab fa-x-twitter"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html">About Us</a>
+
+                <a href="rooms.html">Our Rooms</a>
+
+                <a href="services.html">Services</a>
+
+                <a href="gallery.html">Gallery</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Guest Services</h3>
+
+                <a href="booking.html">Book a Room</a>
+
+                <a href="my-bookings.html">My Bookings</a>
+
+                <a href="offers.html">Special Offers</a>
+
+                <a href="contact.html">Contact Us</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Contact Information</h3>
+
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Your Hotel Address
+                </p>
+
+                <p>
+                    <i class="fas fa-phone"></i>
+                    +91 7386865475
+                </p>
+
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    info@hafsafarheenhotel.com
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <p>
+                    © <span id="currentYear">2026</span>
+                    Hafsa Farheen Grand Hotel.
+                    All Rights Reserved.
+                </p>
+
+                <p>
+                    Designed with Elegance & Excellence
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | Hafsa Farheen Grand Hotel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .services-banner {
+            min-height: 350px;
+            background:
+                linear-gradient(rgba(11, 20, 32, .68), rgba(11, 20, 32, .75)),
+                url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .services-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 55px);
+            color: #dfc18a;
+            margin-bottom: 15px;
+        }
+
+        .services-banner p {
+            color: white;
+            font-size: 16px;
+        }
+
+        .services-intro {
+            padding: 80px 0 40px;
+            text-align: center;
+            background: #f8f5ef;
+        }
+
+        .services-intro h2 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .services-intro p {
+            max-width: 750px;
+            margin: auto;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .hotel-services {
+            padding: 45px 0 85px;
+            background: #f8f5ef;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: .3s;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .1);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 235px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            background: #f8f1e5;
+            color: #a77d3e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            border-radius: 50%;
+            margin-bottom: 17px;
+        }
+
+        .service-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .service-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .service-benefits {
+            padding: 80px 0;
+            background: #101d2c;
+        }
+
+        .benefits-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .benefits-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: #dfc18a;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .benefits-heading p {
+            color: #ddd;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 25px 15px;
+            border: 1px solid rgba(223, 193, 138, .3);
+            border-radius: 6px;
+        }
+
+        .benefit-item span {
+            display: block;
+            color: #dfc18a;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-item h3 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .benefit-item p {
+            color: #ccc;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .service-cta {
+            padding: 85px 20px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(11, 20, 32, .75), rgba(11, 20, 32, .8)),
+                url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-cta h2 {
+            color: #dfc18a;
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .service-cta p {
+            color: white;
+            margin-bottom: 28px;
+        }
+
+        .service-cta a {
+            display: inline-block;
+            padding: 14px 32px;
+            background: #c49a55;
+            color: #101d2c;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: .3s;
+        }
+
+        .service-cta a:hover {
+            background: #dfc18a;
+        }
+
+        @media(max-width: 900px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .services-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-intro h2,
+            .benefits-heading h2,
+            .service-cta h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">H</span>
+
+                <span class="logo-text">
+                    HAFSA FARHEEN
+                    <small>GRAND HOTEL</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="offers.html">Offers</a>
+                <a href="contact.html">Contact</a>
+                <a href="booking.html" class="nav-btn">Book Now</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- SERVICES BANNER -->
+
+    <section class="services-banner">
+
+        <div>
+            <h1>Our Luxury Services</h1>
+            <p>Exceptional Hospitality for an Unforgettable Experience</p>
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="services-intro">
+
+        <div class="container">
+
+            <h2>Experience the Art of Hospitality</h2>
+
+            <p>
+                At Hafsa Farheen Grand Hotel, we believe that true luxury
+                is found in every detail. From relaxing wellness experiences
+                to exceptional dining, our services are designed to make
+                every moment of your stay comfortable and memorable.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN SERVICES -->
+
+    <section class="hotel-services">
+
+        <div class="container">
+
+            <div class="services-grid">
+
+
+                <!-- SERVICE 1 -->
+
+                <div class="service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85"
+                        alt="Fine Dining Restaurant">
+
+                    <div class="service-content">
+
+                        <div class="service-icon">♨</div>
+
+                        <h3>Fine Dining Restaurant</h3>
+
+                        <p>
+                            Enjoy a delightful dining experience with
+                            carefully prepared dishes, elegant surroundings
+                            and warm hospitality.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 2 -->
+
+                <div class="service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85"
+                        alt="Spa and Wellness">
+
+                    <div class="service-content">
+
+                        <div class="service-icon">✧</div>
+
+                        <h3>Spa & Wellness</h3>
+
+                        <p>
+                            Relax and refresh yourself with peaceful
+                            wellness experiences designed to help you
+                            enjoy a calm and comfortable stay.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 3 -->
+
+                <div class="service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1000&q=85"
+                        alt="Swimming Pool">
+
+                    <div class="service-content">
+
+                        <div class="service-icon">◇</div>
+
+                        <h3>Swimming Pool</h3>
+
+                        <p>
+                            Spend relaxing moments by our beautiful
+                            swimming pool and enjoy a refreshing
+                            leisure experience.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 4 -->
+
+                <div class="service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1000&q=85"
+                        alt="Luxury Room Service">
+
+                    <div class="service-content">
+
+                        <div class="service-icon">✦</div>
+
+                        <h3>24-Hour Room Service</h3>
+
+                        <p>
+                            Enjoy convenient room assistance and
+                            attentive hospitality whenever you need
+                            additional comfort during your stay.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 5 -->
+
+                <div class="service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85"
+                        alt="Fitness Centre">
+
+                    <div class="service-content">
+
+                        <div class="service-icon">✧</div>
+
+                        <h3>Fitness Centre</h3>
+
+                        <p>
+                            Maintain your fitness routine in a
+                            comfortable environment with modern
+                            workout facilities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 6 -->
+
+                <div class="service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
+                        alt="Private Dining">
+
+                    <div class="service-content">
+
+                        <div class="service-icon">♛</div>
+
+                        <h3>Private Dining</h3>
+
+                        <p>
+                            Celebrate special occasions with a
+                            memorable dining atmosphere and
+                            personalized hospitality.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 7 -->
+
+                <div class="service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=85"
+                        alt="Hotel Wi-Fi">
+
+                    <div class="service-content">
+
+                        <div class="service-icon">⌘</div>
+
+                        <h3>High-Speed Wi-Fi</h3>
+
+                        <p>
+                            Stay connected throughout your visit
+                            with convenient internet access for
+                            work and entertainment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 8 -->
+
+                <div class="service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1000&q=85"
+                        alt="Concierge Service">
+
+                    <div class="service-content">
+
+                        <div class="service-icon">♜</div>
+
+                        <h3>Concierge Assistance</h3>
+
+                        <p>
+                            Get helpful assistance with guest
+                            requirements, local information and
+                            stay-related arrangements.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICE 9 -->
+
+                <div class="service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=85"
+                        alt="Events and Celebrations">
+
+                    <div class="service-content">
+
+                        <div class="service-icon">♕</div>
+
+                        <h3>Events & Celebrations</h3>
+
+                        <p>
+                            Make your special occasions memorable
+                            with elegant spaces for celebrations
+                            and private gatherings.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GUEST BENEFITS -->
+
+    <section class="service-benefits">
+
+        <div class="container">
+
+            <div class="benefits-heading">
+
+                <h2>Why Choose Our Services?</h2>
+
+                <p>Thoughtful details that make every stay special.</p>
+
+            </div>
+
+
+            <div class="benefits-grid">
+
+                <div class="benefit-item">
+
+                    <span>✦</span>
+
+                    <h3>Personal Attention</h3>
+
+                    <p>
+                        Hospitality focused on guest comfort
+                        and individual requirements.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit-item">
+
+                    <span>♛</span>
+
+                    <h3>Elegant Experience</h3>
+
+                    <p>
+                        Enjoy refined surroundings and
+                        thoughtfully designed spaces.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit-item">
+
+                    <span>◇</span>
+
+                    <h3>Guest Comfort</h3>
+
+                    <p>
+                        A welcoming environment designed
+                        for a relaxing stay.
+                    </p>
+
+                </div>
+
+
+                <div class="benefit-item">
+
+                    <span>✧</span>
+
+                    <h3>Quality Service</h3>
+
+                    <p>
+                        Attention to detail throughout
+                        your hotel experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+
+    <section class="service-cta">
+
+        <div class="container">
+
+            <h2>Make Your Stay Extraordinary</h2>
+
+            <p>
+                Discover comfort, elegance and exceptional hospitality.
+            </p>
+
+            <a href="booking.html">Book Your Stay</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+
+                <h3>Hafsa Farheen Grand Hotel</h3>
+
+                <p>
+                    Experience exceptional hospitality,
+                    elegant comfort and unforgettable moments.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="rooms.html">Our Rooms</a>
+                <a href="booking.html">Book Now</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Contact Us</h3>
+
+                <p>
+                    Phone:
+                    <a href="tel:+917386865475">+91 7386865475</a>
+                </p>
+
+                <p>Email: info@hafsafarheenhotel.com</p>
+
+                <p>Location: India</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span>
+                Hafsa Farheen Grand Hotel. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

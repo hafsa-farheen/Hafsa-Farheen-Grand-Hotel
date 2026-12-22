@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Bookings | Hafsa Farheen Grand Hotel</title>
+
+    <meta name="description" content="View and manage your hotel reservations at Hafsa Farheen Grand Hotel.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .bookings-page {
+            min-height: 65vh;
+            padding: 70px 0 90px;
+            background: #f8f5ef;
+        }
+
+        .bookings-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .bookings-heading span {
+            color: #c49a55;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .bookings-heading h1 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: clamp(32px, 5vw, 48px);
+            margin: 12px 0;
+        }
+
+        .bookings-heading p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        #bookingsContainer {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .booking-empty {
+            text-align: center;
+            background: #fff;
+            padding: 55px 20px;
+            border: 1px solid #e8dfd0;
+            border-radius: 10px;
+        }
+
+        .booking-empty .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .booking-empty h2 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            margin-bottom: 12px;
+        }
+
+        .booking-empty p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .booking-empty a {
+            display: inline-block;
+            padding: 13px 28px;
+            background: #c49a55;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .booking-empty a:hover {
+            background: #101d2c;
+        }
+
+        .booking-note {
+            max-width: 950px;
+            margin: 30px auto 0;
+            padding: 16px 20px;
+            background: #fff;
+            border-left: 4px solid #c49a55;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .booking-note strong {
+            color: #101d2c;
+        }
+
+        @media(max-width: 600px) {
+            .bookings-page {
+                padding: 50px 15px;
+            }
+
+            .booking-empty {
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">
+                    HAFSA FARHEEN
+                    <small>GRAND HOTEL</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+                ☰
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="offers.html">Offers</a>
+                <a href="my-bookings.html" class="active">My Bookings</a>
+                <a href="contact.html">Contact</a>
+                <a href="booking.html" class="nav-btn">Book Now</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+        <div class="page-banner-overlay">
+            <div class="container">
+                <span>YOUR STAY, YOUR COMFORT</span>
+                <h1>My Bookings</h1>
+                <p>View and manage your reservations.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- BOOKINGS SECTION -->
+    <section class="bookings-page">
+
+        <div class="container">
+
+            <div class="bookings-heading">
+                <span>RESERVATION MANAGEMENT</span>
+                <h1>Your Reservations</h1>
+                <p>All your hotel booking details in one place.</p>
+            </div>
+
+            <!-- JavaScript displays saved bookings here -->
+            <div id="bookingsContainer">
+
+                <div class="booking-empty">
+                    <div class="empty-icon">🏨</div>
+                    <h2>No Bookings Yet</h2>
+                    <p>You haven't made any reservations with us yet.</p>
+                    <a href="rooms.html">Explore Our Rooms</a>
+                </div>
+
+            </div>
+
+            <div class="booking-note">
+                <strong>Note:</strong> This is a demonstration booking system.
+                Booking information is stored in your current browser using
+                LocalStorage. It is not a live hotel reservation or payment system.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+                    <h3>HAFSA FARHEEN</h3>
+                    <span>GRAND HOTEL</span>
+
+                    <p>
+                        Experience timeless elegance, exceptional hospitality
+                        and unforgettable comfort.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="rooms.html">Our Rooms</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+
+                    <p>📞 +91 7386865475</p>
+                    <p>📍 India</p>
+
+                    <a href="tel:+917386865475">
+                        Call Us
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    © <span id="currentYear"></span>
+                    Hafsa Farheen Grand Hotel. All Rights Reserved.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

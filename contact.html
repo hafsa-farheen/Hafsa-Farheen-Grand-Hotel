@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Hafsa Farheen Grand Hotel</title>
+
+    <meta name="description" content="Contact Hafsa Farheen Grand Hotel for reservations, enquiries and hospitality assistance.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .contact-section {
+            padding: 85px 0;
+            background: #f8f5ef;
+        }
+
+        .contact-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .contact-heading span {
+            color: #c49a55;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .contact-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 45px);
+            color: #101d2c;
+            margin: 12px 0;
+        }
+
+        .contact-heading p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 35px;
+            align-items: stretch;
+        }
+
+        .contact-info {
+            background: #101d2c;
+            padding: 40px;
+            color: #fff;
+            border-radius: 8px;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #dfc18a;
+            margin-bottom: 15px;
+        }
+
+        .contact-info > p {
+            color: #d5d5d5;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .contact-info-item .icon {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(196,154,85,0.15);
+            color: #dfc18a;
+            font-size: 20px;
+            border-radius: 50%;
+        }
+
+        .contact-info-item h4 {
+            color: #dfc18a;
+            margin-bottom: 6px;
+        }
+
+        .contact-info-item p,
+        .contact-info-item a {
+            color: #eee;
+            text-decoration: none;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .contact-info-item a:hover {
+            color: #dfc18a;
+        }
+
+        .contact-social {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 25px;
+            margin-top: 15px;
+        }
+
+        .contact-social h4 {
+            color: #dfc18a;
+            margin-bottom: 12px;
+        }
+
+        .contact-social p {
+            color: #ddd;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .contact-form-box {
+            background: #fff;
+            padding: 40px;
+            border: 1px solid #e8dfd0;
+            border-radius: 8px;
+        }
+
+        .contact-form-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .contact-form-box > p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #333;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd5c9;
+            outline: none;
+            background: #fff;
+            color: #333;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #c49a55;
+        }
+
+        .form-group textarea {
+            min-height: 135px;
+            resize: vertical;
+        }
+
+        .contact-submit {
+            grid-column: 1 / -1;
+            border: none;
+            padding: 15px 25px;
+            background: #c49a55;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .contact-submit:hover {
+            background: #101d2c;
+        }
+
+        .contact-map {
+            margin-top: 55px;
+            background: #fff;
+            padding: 25px;
+            border: 1px solid #e8dfd0;
+            border-radius: 8px;
+        }
+
+        .contact-map h3 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .contact-map p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .map-placeholder {
+            min-height: 180px;
+            background: #eee9df;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .map-placeholder span {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .map-placeholder p {
+            margin: 0;
+            color: #555;
+        }
+
+        @media(max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .contact-section {
+                padding: 55px 15px;
+            }
+
+            .contact-info,
+            .contact-form-box {
+                padding: 25px 20px;
+            }
+
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width,
+            .contact-submit {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✦</span>
+
+                <span class="logo-text">
+                    HAFSA FARHEEN
+                    <small>GRAND HOTEL</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+                ☰
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="offers.html">Offers</a>
+                <a href="my-bookings.html">My Bookings</a>
+                <a href="contact.html" class="active">Contact</a>
+                <a href="booking.html" class="nav-btn">Book Now</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+        <div class="page-banner-overlay">
+            <div class="container">
+                <span>WE WOULD LOVE TO HEAR FROM YOU</span>
+                <h1>Contact Us</h1>
+                <p>We are here to assist you with your enquiries.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+
+        <div class="container">
+
+            <div class="contact-heading">
+                <span>GET IN TOUCH</span>
+                <h2>Let's Connect With Us</h2>
+
+                <p>
+                    Have a question or need assistance?
+                    Send us a message and we will be happy to help.
+                </p>
+            </div>
+
+
+            <div class="contact-grid">
+
+                <!-- CONTACT INFORMATION -->
+                <div class="contact-info">
+
+                    <h3>Contact Information</h3>
+
+                    <p>
+                        We welcome your enquiries, booking questions
+                        and feedback.
+                    </p>
+
+                    <div class="contact-info-item">
+
+                        <div class="icon">📞</div>
+
+                        <div>
+                            <h4>Phone Number</h4>
+                            <a href="tel:+917386865475">
+                                +91 7386865475
+                            </a>
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-info-item">
+
+                        <div class="icon">📍</div>
+
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>India</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-info-item">
+
+                        <div class="icon">🕒</div>
+
+                        <div>
+                            <h4>Enquiry Hours</h4>
+                            <p>Monday – Sunday</p>
+                            <p>9:00 AM – 9:00 PM</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-social">
+                        <h4>We Value Your Feedback</h4>
+
+                        <p>
+                            Your suggestions help us improve
+                            our hospitality and guest experience.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT FORM -->
+                <div class="contact-form-box">
+
+                    <h3>Send Us a Message</h3>
+
+                    <p>
+                        Fill out the form below with your details.
+                    </p>
+
+                    <form class="contact-form" id="contactForm">
+
+                        <div class="form-group">
+                            <label for="contactName">Full Name *</label>
+
+                            <input
+                                type="text"
+                                id="contactName"
+                                name="name"
+                                placeholder="Enter your full name"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address *</label>
+
+                            <input
+                                type="email"
+                                id="contactEmail"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number *</label>
+
+                            <input
+                                type="tel"
+                                id="contactPhone"
+                                name="phone"
+                                placeholder="Enter your phone number"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="contactSubject">Subject *</label>
+
+                            <select id="contactSubject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="Room Reservation">Room Reservation</option>
+                                <option value="General Enquiry">General Enquiry</option>
+                                <option value="Services">Hotel Services</option>
+                                <option value="Feedback">Feedback</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group full-width">
+                            <label for="contactMessage">Your Message *</label>
+
+                            <textarea
+                                id="contactMessage"
+                                name="message"
+                                placeholder="Write your message here..."
+                                required
+                            ></textarea>
+                        </div>
+
+
+                        <button type="submit" class="contact-submit">
+                            SEND MESSAGE →
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOCATION -->
+            <div class="contact-map">
+
+                <h3>Find Our Hotel</h3>
+
+                <p>
+                    Hotel location details can be added here.
+                </p>
+
+                <div class="map-placeholder">
+                    <span>📍</span>
+                    <p>
+                        Hafsa Farheen Grand Hotel<br>
+                        India
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+                    <h3>HAFSA FARHEEN</h3>
+                    <span>GRAND HOTEL</span>
+
+                    <p>
+                        Experience timeless elegance,
+                        exceptional hospitality and unforgettable comfort.
+                    </p>
+                </div>
+
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="rooms.html">Our Rooms</a>
+                    <a href="services.html">Services</a>
+                    <a href="gallery.html">Gallery</a>
+                </div>
+
+
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+
+                    <p>📞 +91 7386865475</p>
+                    <p>📍 India</p>
+
+                    <a href="tel:+917386865475">
+                        Call Us
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+                <p>
+                    © <span id="currentYear"></span>
+                    Hafsa Farheen Grand Hotel. All Rights Reserved.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

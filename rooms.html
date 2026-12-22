@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Luxury Rooms | Hafsa Farheen Grand Hotel</title>
+
+    <meta name="description"
+        content="Explore deluxe rooms, premium rooms and luxury suites at Hafsa Farheen Grand Hotel.">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        .rooms-intro {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .all-rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .all-room-card {
+            background: #fff;
+            border: 1px solid #e9e1d5;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .all-room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .all-room-image {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .all-room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .all-room-card:hover .all-room-image img {
+            transform: scale(1.06);
+        }
+
+        .all-room-label {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: #c49a55;
+            color: #fff;
+            padding: 8px 14px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .all-room-content {
+            padding: 25px;
+        }
+
+        .all-room-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 25px;
+            margin: 8px 0 12px;
+        }
+
+        .all-room-content p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .room-category {
+            color: #a77d3e;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .all-room-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 17px;
+            padding: 18px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .all-room-features i {
+            color: #c49a55;
+            margin-right: 6px;
+        }
+
+        .all-room-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .all-room-price strong {
+            display: block;
+            font-size: 23px;
+            color: #101d2c;
+        }
+
+        .all-room-price span {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .room-book-btn {
+            background: #101d2c;
+            color: #fff;
+            padding: 12px 17px;
+            text-decoration: none;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .room-book-btn:hover {
+            background: #c49a55;
+        }
+
+        .room-note {
+            background: #f8f5ef;
+            padding: 25px;
+            text-align: center;
+            margin-top: 45px;
+            color: #555;
+        }
+
+        .room-note i {
+            color: #c49a55;
+            margin-right: 8px;
+        }
+
+        @media(max-width: 950px) {
+            .all-rooms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .all-rooms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .all-room-image {
+                height: 230px;
+            }
+
+            .all-room-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =================================
+         NAVIGATION BAR
+    ================================== -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+
+                <span class="logo-icon">
+                    <i class="fas fa-hotel"></i>
+                </span>
+
+                <span class="logo-text">
+                    HAFSA FARHEEN
+                    <small>GRAND HOTEL</small>
+                </span>
+
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="rooms.html" class="active">Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="offers.html">Offers</a>
+                <a href="contact.html">Contact</a>
+
+                <a href="booking.html" class="nav-btn">Book Now</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         PAGE BANNER
+    ================================== -->
+
+    <section class="page-banner">
+
+        <div class="page-banner-content">
+
+            <span class="section-subtitle">LUXURY ACCOMMODATION</span>
+
+            <h1>Our Rooms & Suites</h1>
+
+            <div class="breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                <i class="fas fa-angle-right"></i>
+
+                <span>Rooms</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         INTRODUCTION
+    ================================== -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="rooms-intro section-heading">
+
+                <span class="section-subtitle">
+                    YOUR COMFORT IS OUR PRIORITY
+                </span>
+
+                <h2>
+                    Find Your Perfect Stay
+                </h2>
+
+                <p>
+                    Explore our thoughtfully designed rooms and suites.
+                    Every space combines elegant interiors, modern
+                    amenities and exceptional comfort.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         ALL ROOMS
+    ================================== -->
+
+    <section class="section rooms-section">
+
+        <div class="container">
+
+            <div class="all-rooms-grid">
+
+
+                <!-- DELUXE ROOM -->
+
+                <div class="all-room-card">
+
+                    <div class="all-room-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85"
+                            alt="Deluxe hotel bedroom">
+
+                        <span class="all-room-label">POPULAR CHOICE</span>
+
+                    </div>
+
+                    <div class="all-room-content">
+
+                        <span class="room-category">CLASSIC COMFORT</span>
+
+                        <h3>Deluxe Room</h3>
+
+                        <p>
+                            Enjoy a relaxing stay in our beautifully
+                            furnished deluxe room with elegant
+                            interiors and modern comforts.
+                        </p>
+
+                        <div class="all-room-features">
+
+                            <span><i class="fas fa-user"></i> 2 Guests</span>
+
+                            <span><i class="fas fa-bed"></i> King Bed</span>
+
+                            <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+
+                        </div>
+
+                        <div class="all-room-bottom">
+
+                            <div class="all-room-price">
+                                <strong>₹3,500</strong>
+                                <span>Per Night</span>
+                            </div>
+
+                            <a href="booking.html?room=deluxe"
+                                class="room-book-btn">
+                                Book Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PREMIUM ROOM -->
+
+                <div class="all-room-card">
+
+                    <div class="all-room-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85"
+                            alt="Premium luxury hotel bedroom">
+
+                        <span class="all-room-label">PREMIUM</span>
+
+                    </div>
+
+                    <div class="all-room-content">
+
+                        <span class="room-category">REFINED LUXURY</span>
+
+                        <h3>Premium Room</h3>
+
+                        <p>
+                            Experience spacious interiors, stylish
+                            furnishings and a peaceful atmosphere
+                            designed for relaxation.
+                        </p>
+
+                        <div class="all-room-features">
+
+                            <span><i class="fas fa-user"></i> 2 Guests</span>
+
+                            <span><i class="fas fa-bed"></i> King Bed</span>
+
+                            <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+
+                        </div>
+
+                        <div class="all-room-bottom">
+
+                            <div class="all-room-price">
+                                <strong>₹5,000</strong>
+                                <span>Per Night</span>
+                            </div>
+
+                            <a href="booking.html?room=premium"
+                                class="room-book-btn">
+                                Book Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LUXURY SUITE -->
+
+                <div class="all-room-card">
+
+                    <div class="all-room-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+                            alt="Luxury hotel suite">
+
+                        <span class="all-room-label">EXCLUSIVE</span>
+
+                    </div>
+
+                    <div class="all-room-content">
+
+                        <span class="room-category">EXCLUSIVE STAY</span>
+
+                        <h3>Luxury Suite</h3>
+
+                        <p>
+                            Discover a sophisticated suite with
+                            spacious interiors and an exclusive
+                            atmosphere for a memorable stay.
+                        </p>
+
+                        <div class="all-room-features">
+
+                            <span><i class="fas fa-user"></i> 3 Guests</span>
+
+                            <span><i class="fas fa-bed"></i> King Bed</span>
+
+                            <span><i class="fas fa-couch"></i> Living Area</span>
+
+                        </div>
+
+                        <div class="all-room-bottom">
+
+                            <div class="all-room-price">
+                                <strong>₹8,000</strong>
+                                <span>Per Night</span>
+                            </div>
+
+                            <a href="booking.html?room=suite"
+                                class="room-book-btn">
+                                Book Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FAMILY ROOM -->
+
+                <div class="all-room-card">
+
+                    <div class="all-room-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=85"
+                            alt="Comfortable family hotel room">
+
+                    </div>
+
+                    <div class="all-room-content">
+
+                        <span class="room-category">FAMILY COMFORT</span>
+
+                        <h3>Family Room</h3>
+
+                        <p>
+                            A spacious and welcoming room designed
+                            to make family holidays comfortable
+                            and enjoyable.
+                        </p>
+
+                        <div class="all-room-features">
+
+                            <span><i class="fas fa-user"></i> 4 Guests</span>
+
+                            <span><i class="fas fa-bed"></i> Two Beds</span>
+
+                            <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+
+                        </div>
+
+                        <div class="all-room-bottom">
+
+                            <div class="all-room-price">
+                                <strong>₹6,500</strong>
+                                <span>Per Night</span>
+                            </div>
+
+                            <a href="booking.html?room=family"
+                                class="room-book-btn">
+                                Book Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXECUTIVE ROOM -->
+
+                <div class="all-room-card">
+
+                    <div class="all-room-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1611892441796-ae6af0ec2c4f?auto=format&fit=crop&w=1000&q=85"
+                            alt="Executive hotel accommodation">
+
+                    </div>
+
+                    <div class="all-room-content">
+
+                        <span class="room-category">BUSINESS CLASS</span>
+
+                        <h3>Executive Room</h3>
+
+                        <p>
+                            A refined accommodation experience
+                            featuring a comfortable workspace
+                            and modern facilities.
+                        </p>
+
+                        <div class="all-room-features">
+
+                            <span><i class="fas fa-user"></i> 2 Guests</span>
+
+                            <span><i class="fas fa-laptop"></i> Workspace</span>
+
+                            <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+
+                        </div>
+
+                        <div class="all-room-bottom">
+
+                            <div class="all-room-price">
+                                <strong>₹5,500</strong>
+                                <span>Per Night</span>
+                            </div>
+
+                            <a href="booking.html?room=executive"
+                                class="room-book-btn">
+                                Book Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRESIDENTIAL SUITE -->
+
+                <div class="all-room-card">
+
+                    <div class="all-room-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85"
+                            alt="Presidential luxury suite">
+
+                        <span class="all-room-label">ULTIMATE LUXURY</span>
+
+                    </div>
+
+                    <div class="all-room-content">
+
+                        <span class="room-category">ROYAL EXPERIENCE</span>
+
+                        <h3>Presidential Suite</h3>
+
+                        <p>
+                            Experience an exceptional stay with
+                            expansive interiors, elegant furnishings
+                            and premium comfort.
+                        </p>
+
+                        <div class="all-room-features">
+
+                            <span><i class="fas fa-user"></i> 4 Guests</span>
+
+                            <span><i class="fas fa-bed"></i> King Bed</span>
+
+                            <span><i class="fas fa-crown"></i> Premium</span>
+
+                        </div>
+
+                        <div class="all-room-bottom">
+
+                            <div class="all-room-price">
+                                <strong>₹12,000</strong>
+                                <span>Per Night</span>
+                            </div>
+
+                            <a href="booking.html?room=presidential"
+                                class="room-book-btn">
+                                Book Now
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="room-note">
+
+                <i class="fas fa-info-circle"></i>
+
+                Room prices shown are sample project prices.
+                Actual rates and availability may vary.
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         BOOKING CTA
+    ================================== -->
+
+    <section class="cta-section">
+
+        <div class="container cta-content">
+
+            <span>YOUR LUXURY STAY AWAITS</span>
+
+            <h2>Choose Your Perfect Room</h2>
+
+            <p>
+                Make your next stay special with
+                Hafsa Farheen Grand Hotel.
+            </p>
+
+            <a href="booking.html" class="primary-btn">
+                Reserve Your Room
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+
+                <a href="index.html" class="logo">
+
+                    <span class="logo-icon">
+                        <i class="fas fa-hotel"></i>
+                    </span>
+
+                    <span class="logo-text">
+                        HAFSA FARHEEN
+                        <small>GRAND HOTEL</small>
+                    </span>
+
+                </a>
+
+                <p>
+                    Experience timeless elegance, exceptional
+                    hospitality and unforgettable comfort.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="rooms.html">Our Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Guest Services</h3>
+
+                <a href="booking.html">Book a Room</a>
+                <a href="my-bookings.html">My Bookings</a>
+                <a href="offers.html">Special Offers</a>
+                <a href="contact.html">Contact Us</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Contact Information</h3>
+
+                <p>
+                    <i class="fas fa-map-marker-alt"></i>
+                    Your Hotel Address
+                </p>
+
+                <p>
+                    <i class="fas fa-phone"></i>
+
+                    <a href="tel:+917386865475">
+                        +91 7386865475
+                    </a>
+                </p>
+
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    info@hafsafarheenhotel.com
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <p>
+                    © <span id="currentYear">2026</span>
+                    Hafsa Farheen Grand Hotel.
+                    All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Your Stay | Hafsa Farheen Grand Hotel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .booking-banner {
+            min-height: 320px;
+            background:
+                linear-gradient(rgba(11, 20, 32, .7), rgba(11, 20, 32, .75)),
+                url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .booking-banner h1 {
+            color: #dfc18a;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 55px);
+            margin-bottom: 12px;
+        }
+
+        .booking-banner p {
+            color: white;
+        }
+
+        .booking-section {
+            padding: 80px 0;
+            background: #f8f5ef;
+        }
+
+        .booking-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .booking-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .booking-heading p {
+            color: #666;
+        }
+
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .booking-form-card,
+        .booking-summary-card {
+            background: white;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .06);
+        }
+
+        .booking-form-card h3,
+        .booking-summary-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #c49a55;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .booking-submit {
+            width: 100%;
+            border: none;
+            background: #101d2c;
+            color: #dfc18a;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .booking-submit:hover {
+            background: #c49a55;
+            color: #101d2c;
+        }
+
+        .summary-image {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .summary-room-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #101d2c;
+            margin-bottom: 18px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .summary-line strong {
+            color: #101d2c;
+            text-align: right;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 22px;
+            margin-top: 8px;
+            color: #101d2c;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .summary-total span:last-child {
+            color: #a77d3e;
+        }
+
+        .booking-note {
+            background: #f8f5ef;
+            padding: 15px;
+            margin-top: 22px;
+            border-left: 3px solid #c49a55;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 850px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .booking-form-card,
+            .booking-summary-card {
+                padding: 23px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">H</span>
+
+                <span class="logo-text">
+                    HAFSA FARHEEN
+                    <small>GRAND HOTEL</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="offers.html">Offers</a>
+                <a href="contact.html">Contact</a>
+                <a href="booking.html" class="nav-btn">Book Now</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- BOOKING BANNER -->
+
+    <section class="booking-banner">
+
+        <div>
+            <h1>Reserve Your Stay</h1>
+            <p>Make Your Luxury Experience a Reality</p>
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING FORM -->
+
+    <section class="booking-section">
+
+        <div class="container">
+
+            <div class="booking-heading">
+
+                <h2>Complete Your Reservation</h2>
+
+                <p>
+                    Fill in your details and plan your perfect stay with us.
+                </p>
+
+            </div>
+
+
+            <div class="booking-layout">
+
+
+                <!-- LEFT: FORM -->
+
+                <div class="booking-form-card">
+
+                    <h3>Guest Information</h3>
+
+                    <form id="hotelBookingForm">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="firstName">Full Name *</label>
+                                <input type="text" id="firstName"
+                                    placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email"
+                                    placeholder="Enter your email" required>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone"
+                                    placeholder="Enter phone number"
+                                    pattern="[0-9+\-\s]{10,15}" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="country">Country *</label>
+                                <select id="country" required>
+                                    <option value="">Select Country</option>
+                                    <option value="India">India</option>
+                                    <option value="United States">United States</option>
+                                    <option value="United Kingdom">United Kingdom</option>
+                                    <option value="UAE">United Arab Emirates</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+
+                        <h3 style="margin-top: 25px;">Stay Information</h3>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="checkin">Check-in Date *</label>
+                                <input type="date" id="checkin" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="checkout">Check-out Date *</label>
+                                <input type="date" id="checkout" required>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="roomType">Select Room *</label>
+
+                                <select id="roomType" required>
+
+                                    <option value="deluxe">Deluxe Room - ₹3,500</option>
+
+                                    <option value="premium">Premium Room - ₹5,000</option>
+
+                                    <option value="suite">Luxury Suite - ₹8,000</option>
+
+                                    <option value="family">Family Room - ₹6,500</option>
+
+                                    <option value="executive">Executive Room - ₹5,500</option>
+
+                                    <option value="presidential">Presidential Suite - ₹12,000</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="guests">Adults *</label>
+
+                                <select id="guests" required>
+                                    <option value="1">1 Adult</option>
+                                    <option value="2" selected>2 Adults</option>
+                                    <option value="3">3 Adults</option>
+                                    <option value="4">4 Adults</option>
+                                    <option value="5">5 Adults</option>
+                                    <option value="6">6 Adults</option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="roomCount">Number of Rooms *</label>
+
+                                <select id="roomCount" required>
+                                    <option value="1">1 Room</option>
+                                    <option value="2">2 Rooms</option>
+                                    <option value="3">3 Rooms</option>
+                                    <option value="4">4 Rooms</option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label for="children">Children</label>
+
+                                <select id="children">
+                                    <option value="0">0 Children</option>
+                                    <option value="1">1 Child</option>
+                                    <option value="2">2 Children</option>
+                                    <option value="3">3 Children</option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="requests">Special Requests</label>
+
+                            <textarea id="requests"
+                                placeholder="Any special requirements?"></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="booking-submit">
+                            Confirm Booking
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+
+                <!-- RIGHT: BOOKING SUMMARY -->
+
+                <div class="booking-summary-card">
+
+                    <h3>Your Reservation</h3>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=85"
+                        alt="Deluxe Room"
+                        class="summary-image"
+                        id="summaryImage">
+
+                    <div class="summary-room-name" id="summaryRoom">
+                        Deluxe Room
+                    </div>
+
+
+                    <div class="summary-line">
+                        <span>Check-in</span>
+                        <strong id="summaryCheckin">Not selected</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Check-out</span>
+                        <strong id="summaryCheckout">Not selected</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Guests</span>
+                        <strong id="summaryGuests">2 Adults</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Rooms</span>
+                        <strong id="summaryRooms">1 Room</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Number of Nights</span>
+                        <strong id="summaryNights">0 Nights</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Price per Night</span>
+                        <strong id="summaryPrice">₹3,500</strong>
+                    </div>
+
+
+                    <div class="summary-total">
+
+                        <span>Total Amount</span>
+
+                        <span id="summaryTotal">₹0</span>
+
+                    </div>
+
+
+                    <div class="booking-note">
+
+                        <strong>Important Information</strong>
+
+                        <p>
+                            This is a demonstration booking system.
+                            Your booking details will be saved in this
+                            browser only. No actual room reservation
+                            or payment is processed.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+
+                <h3>Hafsa Farheen Grand Hotel</h3>
+
+                <p>
+                    Experience exceptional hospitality,
+                    elegant comfort and unforgettable moments.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="rooms.html">Our Rooms</a>
+                <a href="booking.html">Book Now</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Contact Us</h3>
+
+                <p>
+                    Phone:
+                    <a href="tel:+917386865475">+91 7386865475</a>
+                </p>
+
+                <p>Email: info@hafsafarheenhotel.com</p>
+
+                <p>Location: India</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span>
+                Hafsa Farheen Grand Hotel. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

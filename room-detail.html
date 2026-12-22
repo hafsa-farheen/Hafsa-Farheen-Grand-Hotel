@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Room Details | Hafsa Farheen Grand Hotel</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .room-details-banner {
+            min-height: 340px;
+            background:
+                linear-gradient(rgba(11, 20, 32, 0.65), rgba(11, 20, 32, 0.75)),
+                url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .room-details-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 55px);
+            color: #dfc18a;
+            margin-bottom: 12px;
+        }
+
+        .room-details-banner p {
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .room-details-section {
+            padding: 80px 0;
+            background: #f8f5ef;
+        }
+
+        .room-details-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .main-room-image {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .room-small-images {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .room-small-images img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .room-info h2 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .room-info p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .room-price-box {
+            background: #101d2c;
+            padding: 28px;
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .room-price-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: #dfc18a;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .room-price-box span {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .room-price-box a {
+            display: block;
+            text-align: center;
+            background: #c49a55;
+            color: #101d2c;
+            padding: 14px;
+            margin-top: 20px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .room-price-box a:hover {
+            background: #dfc18a;
+        }
+
+        .room-features {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .room-features h3,
+        .room-description h3 {
+            font-family: 'Playfair Display', serif;
+            color: #101d2c;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .features-list div {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .features-list span {
+            color: #b18a48;
+            margin-right: 8px;
+        }
+
+        .room-description {
+            margin-top: 35px;
+        }
+
+        .room-description p {
+            color: #555;
+            line-height: 1.9;
+        }
+
+        .room-description ul {
+            padding-left: 20px;
+            color: #555;
+            line-height: 2;
+        }
+
+        @media(max-width: 850px) {
+            .room-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-room-image {
+                height: 350px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .room-small-images {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .room-small-images img {
+                height: 110px;
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">H</span>
+                <span class="logo-text">
+                    HAFSA FARHEEN
+                    <small>GRAND HOTEL</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="offers.html">Offers</a>
+                <a href="contact.html">Contact</a>
+                <a href="booking.html" class="nav-btn">Book Now</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- PAGE BANNER -->
+
+    <section class="room-details-banner">
+        <div>
+            <h1>Room Details</h1>
+            <p>Discover Comfort, Elegance & Luxury</p>
+        </div>
+    </section>
+
+
+    <!-- ROOM DETAILS -->
+
+    <section class="room-details-section">
+
+        <div class="container room-details-grid">
+
+            <!-- LEFT SIDE -->
+
+            <div class="room-gallery">
+
+                <img
+                    src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85"
+                    alt="Deluxe Hotel Room"
+                    class="main-room-image">
+
+                <div class="room-small-images">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=85"
+                        alt="Luxury Room Interior">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=85"
+                        alt="Elegant Hotel Room">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=85"
+                        alt="Comfortable Bedroom">
+
+                </div>
+
+                <div class="room-description">
+
+                    <h3>About This Room</h3>
+
+                    <p>
+                        Experience exceptional comfort in our beautifully
+                        designed Deluxe Room at Hafsa Farheen Grand Hotel.
+                        Every detail has been carefully selected to provide
+                        a relaxing and memorable stay.
+                    </p>
+
+                    <p>
+                        Enjoy elegant interiors, comfortable bedding,
+                        modern facilities and a peaceful atmosphere.
+                        Whether you are travelling for business or leisure,
+                        our Deluxe Room offers the perfect combination
+                        of luxury and convenience.
+                    </p>
+
+                    <h3>Room Highlights</h3>
+
+                    <ul>
+                        <li>Elegant and spacious interiors</li>
+                        <li>Premium comfortable bedding</li>
+                        <li>Modern bathroom facilities</li>
+                        <li>Beautiful room ambience</li>
+                        <li>Daily housekeeping service</li>
+                        <li>24-hour room assistance</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="room-info">
+
+                <h2>Deluxe Room</h2>
+
+                <p>
+                    A perfect choice for guests who appreciate
+                    comfort, elegance and premium hospitality.
+                </p>
+
+                <div class="room-price-box">
+
+                    <h3>₹3,500 <span>/ Night</span></h3>
+
+                    <p>Exclusive comfort for your perfect stay.</p>
+
+                    <a href="booking.html?room=deluxe">
+                        Reserve This Room
+                    </a>
+
+                </div>
+
+
+                <!-- ROOM FEATURES -->
+
+                <div class="room-features">
+
+                    <h3>Room Facilities</h3>
+
+                    <div class="features-list">
+
+                        <div><span>✦</span> Free Wi-Fi</div>
+
+                        <div><span>✦</span> Air Conditioning</div>
+
+                        <div><span>✦</span> King Size Bed</div>
+
+                        <div><span>✦</span> Smart Television</div>
+
+                        <div><span>✦</span> Private Bathroom</div>
+
+                        <div><span>✦</span> Room Service</div>
+
+                        <div><span>✦</span> Wardrobe</div>
+
+                        <div><span>✦</span> Tea & Coffee</div>
+
+                        <div><span>✦</span> Daily Cleaning</div>
+
+                        <div><span>✦</span> Fresh Towels</div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ROOM INFORMATION -->
+
+                <div class="room-features">
+
+                    <h3>Room Information</h3>
+
+                    <div class="features-list">
+
+                        <div><span>✦</span> Room Size: 350 sq.ft.</div>
+
+                        <div><span>✦</span> Guests: 2 Adults</div>
+
+                        <div><span>✦</span> Bed: King Size</div>
+
+                        <div><span>✦</span> View: City View</div>
+
+                        <div><span>✦</span> Check-in: 12:00 PM</div>
+
+                        <div><span>✦</span> Check-out: 11:00 AM</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-about">
+
+                <h3>Hafsa Farheen Grand Hotel</h3>
+
+                <p>
+                    Experience exceptional hospitality,
+                    elegant comfort and unforgettable moments.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="rooms.html">Our Rooms</a>
+                <a href="booking.html">Book Now</a>
+
+            </div>
+
+            <div class="footer-contact">
+
+                <h3>Contact Us</h3>
+
+                <p>Phone:
+                    <a href="tel:+917386865475">+91 7386865475</a>
+                </p>
+
+                <p>Email: info@hafsafarheenhotel.com</p>
+
+                <p>Location: India</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © <span id="currentYear"></span>
+                Hafsa Farheen Grand Hotel. All Rights Reserved.
+            </p>
+        </div>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
